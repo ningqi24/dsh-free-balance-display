@@ -1,0 +1,90 @@
+{
+  "name": "dsh-free-balance-display",
+  "version": "0.1.0",
+  "description": "Show Our Free Model channel balances, official DeepSeek account/API balances and daily check-in in the dsh-go native UI: a balance capsule next to the composer's 插件 button and a channel balance panel.",
+  "type": "module",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "scripts/make-index.mjs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/index.test.mjs",
+    "index": "node scripts/make-index.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ningqi24/dsh-free-balance-display.git"
+  },
+  "homepage": "https://github.com/ningqi24/dsh-free-balance-display#readme",
+  "bugs": {
+    "url": "https://github.com/ningqi24/dsh-free-balance-display/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "balance",
+    "credits",
+    "checkin",
+    "our-free-model",
+    "dsh-go"
+  ],
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "渠道余额",
+      "en": "Channel balance"
+    },
+    "icon": "wallet",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "balance",
+          "label": {
+            "zh": "余额",
+            "en": "Balance"
+          },
+          "icon": "wallet",
+          "effect": {
+            "type": "open",
+            "page": "panel:balances"
+          }
+        }
+      ],
+      "panels": [
+        {
+          "id": "balances",
+          "title": {
+            "zh": "渠道余额",
+            "en": "Channel balance"
+          },
+          "icon": "wallet",
+          "placement": [
+            "session.tab",
+            "features",
+            "chat.panel"
+          ],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  }
+}

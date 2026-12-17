@@ -1,0 +1,7 @@
+# dsh-free-balance-display — one Host plugin row.
+# The app-side native UI comes from the dshGo manifest in package.json;
+# the Host half registers the balance panel when the dshGo service exists.
+- insert:
+    - id: free-balance-display
+      name: dsh-free-balance-display
+      config: {}
