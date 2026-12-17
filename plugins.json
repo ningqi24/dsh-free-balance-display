@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Channel balance",
+    "zh": "渠道余额"
+  },
+  "plugins": [
+    {
+      "name": "dsh-free-balance-display",
+      "title": {
+        "en": "Channel balance",
+        "zh": "渠道余额"
+      },
+      "description": {
+        "en": "Shows a Balance capsule above the dsh-go composer: Our Free Model channel balances, DeepSeek account / API key balance, and one-tap daily check-in.",
+        "zh": "在 dsh-go 输入框上方显示「余额」胶囊，点开看 Our Free Model 各渠道、DeepSeek 账号 / API Key 的余额，并支持一键签到领积分。"
+      },
+      "homepage": "https://github.com/ningqi24/dsh-free-balance-display#readme",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/ningqi24/dsh-free-balance-display"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797520132,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ningqi24/dsh-free-balance-display",
+            "commit": "1f67f309e1dffca4cdde36b47ebb54b88128aab1"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}
