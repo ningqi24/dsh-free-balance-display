@@ -22,12 +22,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1797520132,
+          "version": "0.1.1",
+          "publishTimestamp": 1798303146,
           "source": {
             "type": "git",
             "url": "https://github.com/ningqi24/dsh-free-balance-display",
-            "commit": "1f67f309e1dffca4cdde36b47ebb54b88128aab1"
+            "commit": "e1f2a1a73c30b2987871ce219d333bec16d33949"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
