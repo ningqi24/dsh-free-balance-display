@@ -9,6 +9,7 @@
   - **DeepSeek 账号**：Platform 登录账号的充值余额 + 赠送钱包（走 DSH 的 `deepseekAccount` 服务）
   - **DeepSeek API**：`DEEPSEEK_API_KEY` 的官方 `/user/balance` 余额
   - **Our Free Model 各渠道**：channel-pack `credits.balances` 的剩余积分 / Token / USD / 配额
+  - **千问办公（QwenWork）额度**：读取已保存的登录凭据，直接查询账号额度（剩余 / 总量、套餐、已用百分比、钱包与重置时间），国内版 `.cn` 与国际版 `.ai` 都会显示
   - 顶部一行**自动签到状态**（`usage.autoCheckin`），底下一行**上次签到结果**
 - **签到领积分**：面板底部「签到领积分」按钮，对已登录且支持签到的渠道逐个调 `credits.claimAll`，结果用 toast 提示并刷新余额。
 
@@ -24,6 +25,12 @@ dsh plugin --profile web add dsh-free-balance-display
 
 渠道余额和签到依赖 `dsh-our-free-model` 插件的 channel-pack RPC（`/api/channel-pack`）。
 没装 OFM 时 DeepSeek 账号 / API 两个余额仍可用，渠道部分会显示查询失败。
+
+## 独立运行
+
+本插件不强制依赖任何其它插件：所有跨插件数据（OFM 渠道、千问办公、DSH 账号/凭据）都是可选的，
+缺失时会显示「不可用 / 查询失败」并继续渲染其余部分，不会抛出未处理异常或导致引擎崩溃。
+千问办公额度直接读取 DSH 凭据存储 `llm-qwenwork/<site>`，即使 `dsh-qwenwork-connect` 插件被禁用也能查询。
 
 ## 原生界面协议（dshGo）
 

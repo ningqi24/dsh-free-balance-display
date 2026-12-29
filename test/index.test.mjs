@@ -60,6 +60,55 @@ assert.equal(manifest.dshGo.contributes.panels[0].id, 'balances')
   stop()
 }
 
+// 2c. QwenWork quota: read the stored credential and render the quota row from the
+// account-context + wallets endpoints (fetch is stubbed, no network).
+{
+  const panels = new Map()
+  const grant = {
+    kind: 'grant',
+    payload: {
+      activeAccountId: 'acc-1',
+      accounts: [{ id: 'acc-1', credential: { token: 'header.' + Buffer.from(JSON.stringify({ iss: 'https://gateway.qwenwork.cn' })).toString('base64url') + '.sig' } }],
+    },
+  }
+  const credentials = {
+    async readRecord(key) { return key === 'llm-qwenwork/cn' ? grant : undefined },
+  }
+  const services = new Map([
+    ['dshGo', { panel(id, def) { panels.set(id, def); return () => {} } }],
+    ['credentials', credentials],
+  ])
+  const ctx = {
+    get: n => services.get(n),
+    inject(deps, fn) { if (deps.every(d => services.has(d))) fn({ get: n => services.get(n), dshGo: services.get('dshGo') }) },
+    effect() {},
+    on() {},
+  }
+  const realFetch = globalThis.fetch
+  globalThis.fetch = async (url) => {
+    const text = String(url)
+    if (text.includes('/account-context')) {
+      return new Response(JSON.stringify({ data: { plan: { name: '个人免费版', is_personal_version: true }, quota: { total: 100, used: 40, remaining: 60, used_percentage: 40 } } }), { status: 200, headers: { 'content-type': 'application/json' } })
+    }
+    if (text.includes('/wallets')) {
+      return new Response(JSON.stringify({ data: { daily_credits: { total_balance: 5 }, monthly_credits: { total_balance: 0 }, longterm_credits: { total_balance: 0 } } }), { status: 200, headers: { 'content-type': 'application/json' } })
+    }
+    throw new Error('unexpected fetch ' + text)
+  }
+  try {
+    apply(ctx)
+    const def = panels.get('balances')
+    const refresh = await def.actions.refresh({}, { locale: 'zh-CN' }, { locale: 'zh-CN' }).result()
+    const patchData = refresh[0] ? refresh[0].data : refresh.data
+    const row = patchData.items.find(item => item.title === '千问办公')
+    assert.ok(row, 'qwen row present')
+    assert.equal(row.trailing, '60 / 100')
+    assert.match(row.subtitle, /个人免费版/)
+  } finally {
+    globalThis.fetch = realFetch
+  }
+}
+
 // 3. A minimal locale map is present for both languages.
 {
   const zh = JSON.parse(await readFile(new URL('../locale/zh.json', import.meta.url), 'utf8'))
