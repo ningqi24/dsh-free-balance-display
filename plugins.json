@@ -12,8 +12,8 @@
         "zh": "渠道余额"
       },
       "description": {
-        "en": "Shows a Balance capsule above the dsh-go composer: Our Free Model channel balances, DeepSeek account / API key balance, and one-tap daily check-in.",
-        "zh": "在 dsh-go 输入框上方显示「余额」胶囊，点开看 Our Free Model 各渠道、DeepSeek 账号 / API Key 的余额，并支持一键签到领积分。"
+        "en": "Shows a Balance capsule above the dsh-go composer: Our Free Model channel balances, QwenWork account quota, DeepSeek account / API key balance, and one-tap daily check-in.",
+        "zh": "在 dsh-go 输入框上方显示「余额」胶囊，点开看 Our Free Model 各渠道、千问办公额度、DeepSeek 账号 / API Key 的余额，并支持一键签到领积分。"
       },
       "homepage": "https://github.com/ningqi24/dsh-free-balance-display#readme",
       "repository": {
@@ -22,12 +22,12 @@
       },
       "versions": [
         {
-          "version": "0.1.2",
-          "publishTimestamp": 1798558991,
+          "version": "0.1.3",
+          "publishTimestamp": 1798560865,
           "source": {
             "type": "git",
             "url": "https://github.com/ningqi24/dsh-free-balance-display",
-            "commit": "85fd70ce84dc7abeddd447e683ed5503d99d2a7c"
+            "commit": "e84b2a0b8a3394b2337029ea7ad277368808e43d"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
