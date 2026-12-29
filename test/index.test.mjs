@@ -35,6 +35,31 @@ assert.equal(manifest.dshGo.contributes.panels[0].id, 'balances')
   assert.ok(Array.isArray(view.children))
 }
 
+// 2b. Standalone: with only dshGo (no OFM / DeepSeek / credentials services) the
+// panel actions must degrade gracefully instead of throwing while building rows.
+{
+  const panels = new Map()
+  const services = new Map([['dshGo', { panel(id, def) { panels.set(id, def); return () => {} } }]])
+  const ctx = {
+    get: n => services.get(n),
+    inject(deps, fn) { if (deps.every(d => services.has(d))) fn({ get: n => services.get(n), dshGo: services.get('dshGo') }) },
+    effect() {},
+    on() {},
+  }
+  apply(ctx)
+  const def = panels.get('balances')
+  let emitted = []
+  const stop = def.data({}, d => emitted.push(d), { locale: 'zh-CN' })
+  const refresh = await def.actions.refresh({}, { locale: 'zh-CN' }, { locale: 'zh-CN' }).result()
+  assert.equal(refresh[0] ? refresh[0].type : refresh.type, 'patch')
+  const patchData = refresh[0] ? refresh[0].data : refresh.data
+  assert.ok(Array.isArray(patchData.items))
+  for (const item of patchData.items) assert.equal(typeof item.title, 'string')
+  const claim = await def.actions.claim({}, { locale: 'zh-CN' }, { locale: 'zh-CN' }).result()
+  assert.ok(Array.isArray(claim))
+  stop()
+}
+
 // 3. A minimal locale map is present for both languages.
 {
   const zh = JSON.parse(await readFile(new URL('../locale/zh.json', import.meta.url), 'utf8'))

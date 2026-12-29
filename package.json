@@ -1,6 +1,6 @@
 {
   "name": "dsh-free-balance-display",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Show Our Free Model channel balances, official DeepSeek account/API balances and daily check-in in the dsh-go native UI: a balance capsule next to the composer's 插件 button and a channel balance panel.",
   "type": "module",
   "exports": {
